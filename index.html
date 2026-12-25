@@ -37,6 +37,7 @@ h2{font-size:21px;margin:0 0 6px}ol{list-style:none;margin:0 0 24px;padding:0}
 .q b{min-width:1.5em}.q.on{background:var(--sel)}.q.ok span{opacity:.6;text-decoration:line-through}
 :focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
 dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#b3202c}
+#deck button{font-family:inherit;cursor:pointer}
 #deck .big{display:flex;justify-content:center;gap:4px;margin:0 0 26px}
 #deck .big span{width:min(44px,9.7vw);aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:25px;background:#fff;color:#1a2346;animation:in .5s both}
 #deck .big span:nth-child(even){background:#dbe6ff}
@@ -101,7 +102,7 @@ function reveal(){inp.blur();const R=[-2,2.5,-3,2,-1.5,3,-2],N=D.cards.length;
  show(0);if(!$("dlg").open)$("dlg").showModal()}
 $("deck").onclick=e=>{if(e.target.closest("a"))return;const b=e.target.closest("[data-d]");if(b)step2(+b.dataset.d);else if(e.target.closest(".po")&&at<D.cards.length-1)step2(1)};
 let sx=0;$("deck").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("deck").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){e.preventDefault();if(d>0||at<D.cards.length-1)step2(d<0?1:-1)}});
-$("dlg").onkeydown=e=>{if(e.key==="ArrowRight"&&at<D.cards.length-1)step2(1);if(e.key==="ArrowLeft")step2(-1)};
+document.addEventListener("keydown",e=>{if(!$("dlg").open)return;if(e.key==="ArrowRight"&&at<D.cards.length-1)step2(1);if(e.key==="ArrowLeft")step2(-1)});
 $("open").onclick=reveal;addEventListener("resize",draw);
 won=W.every(solved);go(0,firstEmpty(W[0]));
 </script><style>
